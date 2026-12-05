@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重奏レコーダー｜伴奏に合わせて声や楽器を重ねて録る、iPhone・iPad・Mac の多重録音アプリ</title>
+<!-- 検索向けの設定（ここから） -->
+<meta name="description" content="伴奏を鳴らしながら、自分の声や楽器を重ねて録れる多重録音アプリ。iPhone・iPad・Mac で使えます。使い方とよくある質問。">
+<link rel="canonical" href="https://emchs07-prog.github.io/jusorecorder-support/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "重奏レコーダー", "operatingSystem": "iOS, iPadOS, macOS", "applicationCategory": "MultimediaApplication", "description": "伴奏を鳴らしながら、自分の声や楽器を重ねて録れる多重録音アプリ。", "url": "https://emchs07-prog.github.io/jusorecorder-support/", "author": {"@type": "Person", "name": "Hideki Sato", "url": "https://emchs07-prog.github.io/"}}</script>
+<!-- 検索向けの設定（ここまで） -->
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg:#ffffff; --bg2:#f5f7fb; --card:#ffffff; --text:#14171f; --mute:#5b6475; --line:#e3e7ef;
+    --accent:#d93448; --accent2:#7a5af5; --code:#0b0d12; --codetext:#e8ecf3; --shadow:0 10px 30px rgba(20,30,60,.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0b0d12; --bg2:#11151d; --card:#151a23; --text:#e9edf5; --mute:#9aa4b6; --line:#232a36;
+            --accent:#ff6b7c; --accent2:#a28bff; --shadow:0 10px 30px rgba(0,0,0,.35); }
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:72px; }
+  body { margin:0; background:var(--bg); color:var(--text); line-height:1.8;
+         font-family:-apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+         -webkit-font-smoothing:antialiased; }
+  a { color:var(--accent); }
+  img { max-width:100%; height:auto; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+  /* 上の帯 */
+  .top { position:sticky; top:0; z-index:10; backdrop-filter:saturate(180%) blur(14px); -webkit-backdrop-filter:saturate(180%) blur(14px);
+         background:color-mix(in srgb, var(--bg) 82%, transparent); border-bottom:1px solid var(--line); }
+  .top .wrap { display:flex; align-items:center; gap:16px; height:56px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; text-decoration:none; color:var(--text); white-space:nowrap; }
+  .brand img { width:28px; height:28px; border-radius:7px; }
+  .top nav { margin-left:auto; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; }
+  .top nav a { color:var(--mute); text-decoration:none; font-size:.88rem; padding:6px 10px; border-radius:8px; white-space:nowrap; }
+  .top nav a:hover { color:var(--text); background:var(--bg2); }
+  /* 先頭 */
+  .hero { position:relative; overflow:hidden; text-align:center; padding:72px 0 40px; }
+  .hero::before { content:""; position:absolute; inset:-30% -10% auto; height:120%; z-index:-1; filter:blur(20px);
+    background:radial-gradient(40% 45% at 30% 35%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+               radial-gradient(35% 40% at 72% 30%, color-mix(in srgb, var(--accent2) 18%, transparent), transparent 70%); }
+  .hero .icon { width:112px; height:112px; border-radius:25px; box-shadow:var(--shadow); }
+  .hero h1 { font-size:clamp(2.4rem, 6vw, 3.6rem); line-height:1.15; margin:20px 0 4px; letter-spacing:-.01em; font-weight:800; }
+  .hero .yomi { color:var(--mute); font-size:.9rem; margin:0; }
+  .hero .sub { font-size:clamp(1.15rem, 2.6vw, 1.5rem); font-weight:700; margin:14px 0 10px;
+    background:linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero .lead { max-width:36em; margin:0 auto; color:var(--mute); }
+  .chips { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin:20px 0 0; padding:0; list-style:none; }
+  .chips li { font-size:.82rem; font-weight:600; color:var(--mute); border:1px solid var(--line); background:var(--card); border-radius:999px; padding:3px 12px; }
+  .btns { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin:28px 0 0; }
+  .btn { display:inline-flex; align-items:center; gap:8px; font-weight:700; text-decoration:none; border-radius:12px; padding:12px 22px; }
+  .btn.primary { background:var(--text); color:var(--bg); }
+  .btn.ghost { border:1px solid var(--line); color:var(--text); background:var(--card); }
+  .btn:hover { opacity:.88; }
+  .shot-hero { margin:48px auto 0; max-width:960px; }
+  .shot-hero img, .gallery img { display:block; width:100%; border-radius:12px; border:1px solid var(--line); box-shadow:var(--shadow); }
+  .note { max-width:44em; margin:28px auto 0; font-size:.88rem; color:var(--mute); text-align:center; }
+  /* 節 */
+  section.block { padding:64px 0; }
+  section.block.alt { background:var(--bg2); }
+  .eyebrow { display:block; text-align:center; font-size:.78rem; font-weight:700; letter-spacing:.12em; color:var(--accent); margin:0 0 6px; }
+  h2 { text-align:center; font-size:clamp(1.5rem, 3.4vw, 2rem); line-height:1.35; margin:0 0 12px; }
+  .intro { text-align:center; color:var(--mute); max-width:38em; margin:0 auto 36px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px 22px 18px; }
+  .card .ic { display:inline-grid; place-items:center; width:40px; height:40px; border-radius:11px; font-size:1.2rem;
+              background:color-mix(in srgb, var(--accent) 14%, transparent); }
+  .card h3 { font-size:1.06rem; margin:12px 0 6px; line-height:1.5; }
+  .card p { margin:0; color:var(--mute); font-size:.94rem; }
+  .card .tag { display:inline-block; font-size:.72rem; font-weight:700; color:var(--accent2); margin-left:6px; vertical-align:2px; }
+  .codes { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:28px 0 0; padding:0; list-style:none; }
+  .codes li { font-family:Menlo, ui-monospace, monospace; font-size:.85rem; background:var(--code); color:var(--codetext); border-radius:8px; padding:4px 12px; }
+  /* 画面 */
+  .gallery { display:grid; grid-auto-flow:column; grid-auto-columns:min(82%, 720px); gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 4px 16px; }
+  .gallery figure { margin:0; scroll-snap-align:center; }
+  .gallery.phone { grid-auto-columns:min(56%, 240px); }
+  .gallery figcaption { font-size:.88rem; color:var(--mute); margin-top:10px; text-align:center; }
+  .gallery-label { font-weight:700; margin:32px 0 12px; }
+  /* 使い方 */
+  .how { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px; }
+  .how .card h3 { margin-top:0; font-size:1.15rem; }
+  .how ol { margin:0; padding-left:1.3em; }
+  .how li { margin:0 0 8px; }
+  kbd { font-family:-apple-system, sans-serif; font-size:.82em; border:1px solid var(--line); border-bottom-width:2px; border-radius:6px; padding:0 6px; background:var(--bg2); }
+  .md-list { max-width:760px; margin:0 auto; padding-left:1.3em; }
+  .md-list li { margin:0 0 10px; }
+  .for { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; max-width:860px; margin:0 auto; padding:0; list-style:none; }
+  .for li { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-weight:600; }
+  .for li::before { content:"✓"; color:var(--accent); margin-right:8px; }
+  /* よくある質問 */
+  .faq { max-width:780px; margin:0 auto; }
+  .faq details { background:var(--card); border:1px solid var(--line); border-radius:14px; margin:0 0 10px; }
+  .faq summary { cursor:pointer; list-style:none; padding:16px 48px 16px 20px; font-weight:700; position:relative; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:"+"; position:absolute; right:20px; top:50%; transform:translateY(-50%); font-size:1.3rem; color:var(--mute); }
+  .faq details[open] summary::after { content:"−"; }
+  .faq .a { padding:0 20px 16px; color:var(--mute); }
+  .faq .a p { margin:0 0 8px; }
+  /* お問い合わせ */
+  .contact { max-width:640px; margin:0 auto; text-align:center; }
+  .contact .card { padding:28px; }
+  .contact p { margin:0 0 10px; }
+  .other-apps { max-width:780px; margin:0 auto !important; padding:56px 24px 0; }
+  .other-apps h2 { margin-bottom:4px; }
+  .other-apps > p { text-align:center; }
+  .other-apps ul { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:4px 20px; }
+  .other-apps li { line-height:1.5; }
+  footer { text-align:center; color:var(--mute); font-size:.85rem; padding:40px 24px 56px; margin-top:56px; border-top:1px solid var(--line); }
+  @media (max-width:640px) { .top nav { display:none; } .hero { padding-top:48px; } section.block { padding:48px 0; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  .notecard { display:block; text-align:left; text-decoration:none; color:var(--text); transition:transform .15s ease; }
+  .notecard:hover { transform:translateY(-2px); }
+  .nc-site { display:inline-block; font-size:.75rem; font-weight:700; color:var(--bg); background:var(--text); border-radius:6px; padding:1px 8px; }
+  .nc-title { display:block; font-weight:700; font-size:1.1rem; line-height:1.5; margin:10px 0 6px; }
+  .nc-lead { display:block; color:var(--mute); font-size:.92rem; }
+  .nc-go { display:block; color:var(--accent); font-weight:700; margin-top:10px; }
+</style>
+<!-- リンクを貼ったときに出る紹介カード（OGP）。og.png は HidekiSideBiz が作って docs/ に置く -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="重奏レコーダー">
+<meta property="og:description" content="伴奏に合わせて、声や楽器をひとりで重ねて録る。iPhone・iPad・Mac の多重録音アプリ。">
+<meta property="og:url" content="https://emchs07-prog.github.io/jusorecorder-support/">
+<meta property="og:image" content="https://emchs07-prog.github.io/jusorecorder-support/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><img src="img/icon.png" alt="" width="28" height="28">重奏レコーダー</a>
+  <nav aria-label="ページ内の移動"><a href="#features">特長</a><a href="#screens">画面</a><a href="#howto">使い方</a><a href="#faq">よくある質問</a><a href="#contact">お問い合わせ</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <img class="icon" src="img/icon.png" alt="重奏レコーダーのアイコン" width="112" height="112">
+  <h1>重奏レコーダー</h1>
+  <p class="yomi">じゅうそうレコーダー</p>
+  <p class="sub">伴奏に合わせて、ひとりで重ねて録る。</p>
+  <p class="lead">伴奏の音楽ファイルを鳴らしながら、マイクで自分の声や楽器を録音できます。メロディ、ハモリ、楽器と、トラックを重ねていけば、ひとりで合唱や合奏ができあがります。発表会や合唱の練習、弾き語りの録音に。</p>
+  <ul class="chips"><li>iPhone</li><li>iPad</li><li>Mac</li><li>2トラックまで無料</li><li>通信なし・データの収集なし</li></ul>
+  <div class="btns">
+    <!-- 公開されたら HidekiSideBiz が App Store のボタンに替える -->
+    <span class="btn primary" style="opacity:.6;cursor:default;">まもなく公開</span>
+    <a class="btn ghost" href="#howto">使い方を見る</a>
+  </div>
+  <figure class="shot-hero" style="margin-left:auto;margin-right:auto;"><img src="img/hero-phone.jpg" alt="手に持った iPhone の重奏レコーダーで、伴奏・メロディ・ハモリ・リコーダーの4本のトラックを重ねたところ" width="1600" height="1000"></figure>
+</div></section>
+
+<section class="block alt" id="features"><div class="wrap">
+  <span class="eyebrow">FEATURES</span>
+  <h2>録って、重ねて、聞き合わせる</h2>
+  <p class="intro">画面は、トラックの列と、再生・録音のボタンだけ。重ね録りに要るところを押さえています。</p>
+  <div class="grid">
+    <div class="card"><span class="ic" aria-hidden="true">🎵</span><h3>伴奏を鳴らしながら録音</h3><p>mp3・m4a・wav などの音楽ファイルを読み込み、それを聞きながら録音します。録れた音は、すぐに伴奏と一緒に再生できます。</p></div>
+    <div class="card"><span class="ic" aria-hidden="true">🎙️</span><h3>トラックを重ねていく</h3><p>録音するトラックを選んで、録るだけ。トラックごとに音量とミュートを変えられるので、パートの聞き比べもかんたんです。</p></div>
+    <div class="card"><span class="ic" aria-hidden="true">⏱️</span><h3>伴奏とずれにくい</h3><p>イヤホンやマイクで生じる音の遅れを差し引いて、録った音を伴奏の位置に合わせます。それでもずれて聞こえるときは、トラックごとにミリ秒単位で前後に動かせます。</p></div>
+    <div class="card"><span class="ic" aria-hidden="true">🎚️</span><h3>オーディオインターフェースにも</h3><p>USB のオーディオインターフェースや外付けのマイクをつなげば、そこから録音できます。2入力の機器では、入力1だけ・入力2だけをモノラルで録ることもできます。</p></div>
+    <div class="card"><span class="ic" aria-hidden="true">🎧</span><h3>自分の音をイヤホンで聞ける</h3><p>モニターをオンにすると、録音しながら自分の声や楽器をイヤホンで聞けます。スピーカーから鳴っているときは、ハウリングしないよう自動で止めます。</p></div>
+    <div class="card"><span class="ic" aria-hidden="true">📤</span><h3>1つのファイルに書き出し</h3><p>重ねたトラックを混ぜて、AAC（.m4a）か WAV のファイルにします。共有したり、「ファイル」に保存したりできます。</p></div>
+    <div class="card"><span class="ic" aria-hidden="true">📂</span><h3>曲ごとに保存</h3><p>曲の一覧から、新しい曲を作ったり、前の曲に切り替えたりできます。録った音は WAV で保存され、iPhone・iPad では「ファイル」アプリから取り出せます。</p></div>
+    <div class="card"><span class="ic" aria-hidden="true">➕</span><h3>3本目からは「トラック追加」で</h3><p>2トラック（伴奏と録音1本）までは無料で使えます。もっと重ねたいときは「トラック追加」（一度きりの購入。月額ではありません）でトラックを増やせます。</p></div>
+  </div>
+</div></section>
+
+<section class="block" id="screens"><div class="wrap">
+  <span class="eyebrow">SCREENS</span>
+  <h2>画面</h2>
+  <p class="intro">横にすべらせると、ほかの画面も見られます。</p>
+  <p class="gallery-label">iPhone</p>
+  <div class="gallery phone">
+    <figure><img src="img/iphone-01.jpg" alt="" width="552" height="1200" loading="lazy"><figcaption>伴奏に、メロディ・ハモリ・リコーダーを重ねたところ</figcaption></figure>
+    <figure><img src="img/iphone-02.jpg" alt="" width="552" height="1200" loading="lazy"><figcaption>曲の一覧</figcaption></figure>
+  </div>
+  <p class="gallery-label">iPad</p>
+  <div class="gallery phone">
+    <figure><img src="img/ipad-01.jpg" alt="" width="1050" height="1400" loading="lazy"><figcaption>トラックと入力の設定を一画面で</figcaption></figure>
+    <figure><img src="img/ipad-02.jpg" alt="" width="1050" height="1400" loading="lazy"><figcaption>曲の一覧</figcaption></figure>
+  </div>
+  <p class="gallery-label">Mac</p>
+  <div class="gallery">
+    <figure><img src="img/mac-01.jpg" alt="" width="1600" height="1000" loading="lazy"><figcaption>Mac でも同じように重ね録り</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="block alt" id="howto"><div class="wrap">
+  <span class="eyebrow">HOW TO</span>
+  <h2>使い方</h2>
+  <p class="intro">伴奏を読み込んで、録るトラックを選んで、録音。基本はこれだけです。</p>
+  <div class="how">
+    <div class="card"><h3>はじめての録音</h3><ol>
+      <li>左上の「曲の一覧」のボタンから、右上の「＋」で新しい曲を作ります。</li>
+      <li>トラックの右の「…」→「音楽ファイルを読み込む…」で、伴奏のファイルを選びます。</li>
+      <li>録音したいトラックの左の丸を押して選びます（赤い枠になります）。</li>
+      <li>イヤホンかヘッドホンをつけて、画面下の録音ボタンを押します。伴奏が流れ、録音が始まります。</li>
+      <li>停止ボタンで録音を終えます。再生ボタンで、伴奏と重ねて聞けます。</li>
+    </ol></div>
+    <div class="card"><h3>重ねる・仕上げる</h3><ol>
+      <li>別のトラックを選んで録音すると、前に録った音を聞きながら重ねられます。録り直すときは、同じトラックでもう一度録音します。</li>
+      <li>ずれて聞こえるトラックは、「…」→「タイミング補正…」で前後に動かします。再生しながら変えられます。</li>
+      <li>トラックごとの音量スライダーと「M」（ミュート）で、聞こえ方を整えます。</li>
+      <li>右上の書き出しのボタンから「AAC（.m4a）で書き出す」か「WAV（.wav）で書き出す」を選ぶと、全部のトラックを混ぜた1つのファイルができます。</li>
+    </ol></div>
+    <div class="card"><h3>Mac のキー操作</h3><ol>
+      <li><kbd>space</kbd> で再生と停止、<kbd>R</kbd> で録音、<kbd>return</kbd> で先頭に戻ります（「操作」メニューにもあります）。</li>
+      <li>曲の名前の変更と削除は、曲の一覧で曲を右クリックします（iPhone・iPad では長押し）。</li>
+    </ol></div>
+  </div>
+  <h2 style="margin-top:56px;">こんな方に</h2>
+  <ul class="for">
+    <li>合唱や合奏のパートを、ひとりで録って聞き合わせたい</li>
+    <li>発表会や本番に向けて、伴奏に合わせて練習を録りたい</li>
+    <li>ハモリや弾き語りを、手軽に重ね録りしたい</li>
+  </ul>
+</div></section>
+
+<section class="block" id="faq"><div class="wrap">
+  <span class="eyebrow">FAQ</span>
+  <h2>よくある質問</h2>
+  <div class="faq">
+    <details><summary>録音に伴奏の音が入ってしまいます</summary><div class="a"><p>スピーカーから鳴らしたまま録音すると、伴奏もマイクに入ります。録音するときは、イヤホンかヘッドホンを使ってください。</p></div></details>
+    <details><summary>録った音が、伴奏とずれて聞こえます</summary><div class="a"><p>トラックの「…」→「タイミング補正…」で直せます。録った音が伴奏より遅れて聞こえるときはマイナス、早いときはプラスにします。再生しながら変えられるので、聞きながら合わせてください。</p></div></details>
+    <details><summary>Bluetooth のイヤホン（AirPods など）は使えますか？</summary><div class="a"><p>使えます。ただし Bluetooth は音が少し遅れて届くため、モニター（自分の音を聞く）では声が遅れて聞こえます。録音中に自分の音を聞きたいときは、有線のイヤホンがおすすめです。Bluetooth のイヤホンをつないでいるときの録音には、本体のマイクを使います。</p></div></details>
+    <details><summary>オーディオインターフェースは使えますか？</summary><div class="a">
+      <p>使えます。iPhone・iPad・Mac で、ドライバを入れずに使える USB のオーディオインターフェース（多くの機種がこの形です）をつなぐと、そこから録音できます。画面の入力の欄で、使う機器を選んでください。</p>
+      <p>2入力以上の機器では「入力チャンネル」のメニューが出ます。マイク1本なら「入力1（モノラル）」のように、つないだ入力を選んでください。モニターでも、選んだ入力の音だけが両耳から聞こえます。</p>
+      <p>Mac でアプリから入力機器を切り替えると、「システム設定」→「サウンド」の入力も同じ機器に切り替わります。</p></div></details>
+    <details><summary>mp3 で書き出せますか？</summary><div class="a"><p>書き出せるのは AAC（.m4a）と WAV（.wav）です。mp3 は読み込みだけできます。AAC は mp3 と同じように、ほとんどの端末やアプリで再生できます。</p></div></details>
+    <details><summary>録音した音のファイルを取り出したい（iPhone・iPad）</summary><div class="a"><p>「ファイル」アプリの「このiPhone内」（iPad では「このiPad内」）→「重奏レコーダー」の中に、曲の名前のフォルダがあります。録った音はその中に WAV で入っています。</p></div></details>
+    <details><summary>無料でどこまで使えますか？</summary><div class="a"><p>トラック2本（伴奏と録音1本）までの録音・再生・書き出し、入力機器の選択、モニターなど、ほかの機能はすべて無料です。3本目からのトラックは「トラック追加」の購入で使えるようになります。一度きりの購入で、月額ではありません。</p></div></details>
+    <details><summary>「トラック追加」をほかの端末でも使いたい</summary><div class="a"><p>iPhone・iPad・Mac のどれかで購入すれば、同じ Apple アカウントのほかの端末でも使えます。使えるようにならないときは、「トラックを追加」を押して出る画面の「購入を復元」を押してください。</p></div></details>
+  </div>
+</div></section>
+
+<section class="block alt" id="contact"><div class="wrap contact">
+  <span class="eyebrow">CONTACT</span>
+  <h2>お問い合わせ</h2>
+  <div class="card">
+    <p>不具合のご報告やご要望は、メールでお寄せください。</p>
+    <p><a class="btn ghost" href="mailto:emc.hs07@gmail.com">emc.hs07@gmail.com</a></p>
+    <p style="font-size:.9rem;color:var(--mute);margin:14px 0 0;">重奏レコーダーは録った音を外部に送らず、データを集めません。くわしくは <a href="privacy.html">プライバシーポリシー</a> をご覧ください。</p>
+  </div>
+</div></section>
+</main>
+
+<!-- この作者のほかのアプリ（ここから） -->
+<section class="other-apps" style="margin-top:3rem;">
+<h2>この作者のほかのアプリ</h2>
+<p><a href="https://emchs07-prog.github.io/">アプリの一覧を見る</a></p>
+<ul style="padding:0;margin:1rem 0 0;">
+<li style="display:flex;gap:10px;align-items:center;margin:0 0 10px;list-style:none;"><img src="https://emchs07-prog.github.io/icons/mojiatelier-support.png" alt="" width="36" height="36" style="border-radius:9px;flex:none;"><span><a href="https://emchs07-prog.github.io/mojiatelier-support/">文字アトリエ</a><br><span style="font-size:.85em;opacity:.75;">すぐ起動して、すぐ書けるテキストエディタ</span></span></li>
+<li style="display:flex;gap:10px;align-items:center;margin:0 0 10px;list-style:none;"><img src="https://emchs07-prog.github.io/icons/pdfpageworkshop-support.png" alt="" width="36" height="36" style="border-radius:9px;flex:none;"><span><a href="https://emchs07-prog.github.io/pdfpageworkshop-support/">PDF PageRebind</a><br><span style="font-size:.85em;opacity:.75;">PDF の結合・並べ替え・回転・抜き出しを、ページを見ながら</span></span></li>
+<li style="display:flex;gap:10px;align-items:center;margin:0 0 10px;list-style:none;"><img src="https://emchs07-prog.github.io/icons/futamado-support.png" alt="" width="36" height="36" style="border-radius:9px;flex:none;"><span><a href="https://emchs07-prog.github.io/futamado-support/">Futamado</a><br><span style="font-size:.85em;opacity:.75;">キーボードだけでファイルを整理できる2画面のファイラー</span></span></li>
+<li style="display:flex;gap:10px;align-items:center;margin:0 0 10px;list-style:none;"><img src="https://emchs07-prog.github.io/icons/cellstay-support.png" alt="" width="36" height="36" style="border-radius:9px;flex:none;"><span><a href="https://emchs07-prog.github.io/cellstay-support/">CellStay</a><br><span style="font-size:.85em;opacity:.75;">CSV を開いたときの形のまま直せます</span></span></li>
+<li style="display:flex;gap:10px;align-items:center;margin:0 0 10px;list-style:none;"><img src="https://emchs07-prog.github.io/icons/hikidashimenu-support.png" alt="" width="36" height="36" style="border-radius:9px;flex:none;"><span><a href="https://emchs07-prog.github.io/hikidashimenu-support/">ひきだしメニュー</a><br><span style="font-size:.85em;opacity:.75;">デスクトップをダブルクリックすると、カーソルの位置によく使うアプリのメニューが開くランチャー</span></span></li>
+<li style="display:flex;gap:10px;align-items:center;margin:0 0 10px;list-style:none;"><img src="https://emchs07-prog.github.io/icons/photoparcel-support.png" alt="" width="36" height="36" style="border-radius:9px;flex:none;"><span><a href="https://emchs07-prog.github.io/photoparcel-support/">PhotoParcel</a><br><span style="font-size:.85em;opacity:.75;">サムネイルを見ながら、写真をフォルダへサッと振り分け</span></span></li>
+<li style="display:flex;gap:10px;align-items:center;margin:0 0 10px;list-style:none;"><img src="https://emchs07-prog.github.io/icons/photoparcel-select-support.png" alt="" width="36" height="36" style="border-radius:9px;flex:none;"><span><a href="https://emchs07-prog.github.io/photoparcel-select-support/">PhotoParcel Select</a><br><span style="font-size:.85em;opacity:.75;">RAW の写真のセレクトを、キーだけで</span></span></li>
+<li style="display:flex;gap:10px;align-items:center;margin:0 0 10px;list-style:none;"><img src="https://emchs07-prog.github.io/icons/chaptan.png" alt="" width="36" height="36" style="border-radius:9px;flex:none;"><span><a href="https://emchs07-prog.github.io/chaptan/">チャプたん</a><br><span style="font-size:.85em;opacity:.75;">動画のチャプターを正しく作るための道具</span></span></li>
+<li style="display:flex;gap:10px;align-items:center;margin:0 0 10px;list-style:none;"><img src="https://emchs07-prog.github.io/icons/chaptanbookmark.png" alt="" width="36" height="36" style="border-radius:9px;flex:none;"><span><a href="https://emchs07-prog.github.io/chaptanbookmark/">チャプたんブックマーク</a><br><span style="font-size:.85em;opacity:.75;">動画をフォルダの中のフォルダで整理</span></span></li>
+<li style="display:flex;gap:10px;align-items:center;margin:0 0 10px;list-style:none;"><img src="https://emchs07-prog.github.io/icons/midiatelier-support.png" alt="" width="36" height="36" style="border-radius:9px;flex:none;"><span><a href="https://emchs07-prog.github.io/midiatelier-support/">MIDIアトリエ</a><br><span style="font-size:.85em;opacity:.75;">鍵盤がなくても、パソコンのキーボードで曲を打ち込めます</span></span></li>
+<li style="display:flex;gap:10px;align-items:center;margin:0 0 10px;list-style:none;"><img src="https://emchs07-prog.github.io/icons/jimudentaku-support.png" alt="" width="36" height="36" style="border-radius:9px;flex:none;"><span><a href="https://emchs07-prog.github.io/jimudentaku-support/">事務電卓</a><br><span style="font-size:.85em;opacity:.75;">机の上の実務電卓と同じ使い勝手</span></span></li>
+<li style="display:flex;gap:10px;align-items:center;margin:0 0 10px;list-style:none;"><img src="https://emchs07-prog.github.io/icons/tecola.png" alt="" width="36" height="36" style="border-radius:9px;flex:none;"><span><a href="https://emchs07-prog.github.io/tecola/">Tecola</a><br><span style="font-size:.85em;opacity:.75;">システム手帳風の週間カレンダー</span></span></li>
+<li style="display:flex;gap:10px;align-items:center;margin:0 0 10px;list-style:none;"><img src="https://emchs07-prog.github.io/icons/goodsordermatome-support.png" alt="" width="36" height="36" style="border-radius:9px;flex:none;"><span><a href="https://emchs07-prog.github.io/goodsordermatome-support/">グッズ注文まとめ</a><br><span style="font-size:.85em;opacity:.75;">部活のグッズの申込を集計して、配布用・発注用の表と集金表まで作ります</span></span></li>
+</ul>
+</section>
+<!-- この作者のほかのアプリ（ここまで） -->
+<footer>© 2026 Hideki Sato — 重奏レコーダー</footer>
+<!-- iPad などで向きを変えたとき、新しい幅に合わせて表示し直す（ここから） -->
+<script>(function(){var m=document.querySelector('meta[name="viewport"]');if(!m)return;var c='width=device-width, initial-scale=1';function refit(){m.setAttribute('content',c+', maximum-scale=1');setTimeout(function(){m.setAttribute('content',c);},500);}window.addEventListener('orientationchange',refit);if(window.screen&&screen.orientation&&screen.orientation.addEventListener){screen.orientation.addEventListener('change',refit);}})();</script>
+<!-- iPad などで向きを変えたとき、新しい幅に合わせて表示し直す（ここまで） -->
+</body>
+</html>
